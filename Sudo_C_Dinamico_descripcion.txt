@@ -1,0 +1,73 @@
+
+                       PROYECTO FINAL: SUDOC++
+                 Juego de Sudoku en Consola (C++)
+
+AUTOR:      Santiago Gutierrez Marquez
+            1021663418
+            sangutierrezma@unal.edu.co
+LENGUAJE:   C++
+ENTORNO:    Dev-C++ (Consola Windows)
+
+
+1. DESCRIPCION GENERAL
+
+SudoC++ es un juego de Sudoku desarrollado en C++ para consola con una
+arquitectura modular. El programa permite jugar tableros clasificados
+por dificultad, cambiar de idioma en tiempo real (Espanol / Ingles),
+solicitar pistas inteligentes calculadas mediante un algoritmo recursivo
+de Backtracking y guardar o reanudar partidas en curso.
+
+
+2. CARACTERISTICAS PRINCIPALES
+
+- Interfaz Bilingue en Tiempo Real: Alterna entre Espanol e Ingles sin
+  reiniciar el programa mediante una matriz constante de textos.
+- Parser CSV y Carga Aleatoria: Lee 15 tableros externos (5 Facil,
+  5 Medio, 5 Dificil) desde 'tableros.csv', validando que cada linea
+  tenga exactamente 81 digitos antes de cargarla.
+- Validacion Completa de Reglas: Verifica simultaneamente filas,
+  columnas y subcuadrantes de 3x3, ademas de bloquear la modificacion
+  de las pistas iniciales del tablero.
+- Sistema de Pistas por Backtracking: Utiliza una funcion recursiva
+  sobre una copia oculta del tablero actual para sugerir la siguiente
+  jugada valida sin revelar toda la solucion.
+- Persistencia de Partidas: Guarda y recupera el progreso del jugador
+  junto con el tablero base en 'partida_guardada.txt'.
+- Blindaje de Entradas: Limpia el bufer de entrada ante texto o valores
+  fuera de rango para evitar cierres inesperados o bucles infinitos.
+
+
+3. ESTRUCTURA DE ARCHIVOS DEL PROYECTO
+
+SudoCpp/
+- main.cpp               (Controlador principal, menu y ciclo de juego)
+- idiomas.h              (Diccionario bilingue TEXTOS[2][36])
+- sudoku.h               (Logica 9x9, renderizado y Backtracking)
+- archivos.h             (Parser CSV, validacion y guardado/carga)
+- tableros.csv           (Base de datos externa con 15 tableros)
+- partida_guardada.txt   (Generado automaticamente al guardar)
+
+
+4. RECURSOS TECNICOS DE C++ UTILIZADOS
+
+- Modularizacion: Cabeceras propias (.h) protegidas con include guards
+  (#ifndef, #define, #endif).
+- Matrices Estaticas: Matrices paralelas 9x9 (tableroBase y tableroJuego)
+  y matriz de cadenas 2x36 para el sistema de idiomas.
+- Vectores Dinamicos: std::vector<string> para almacenar dinamicamente
+  los tableros validos filtrados por dificultad desde el CSV.
+- Paso por Referencia: Modificacion directa del idioma activo mediante
+  int &idiomaActual sin usar variables globales.
+- Recursividad: Algoritmo de Backtracking en resolverSudoku() con caso
+  base, paso recursivo y retroceso (backtrack).
+- Manejo de Archivos: Lectura y escritura con <fstream> y <sstream>.
+- Librerias Estandar: <iostream>, <string>, <limits>, <cstdlib>,
+  <ctime>, <fstream>, <sstream> y <vector>.
+
+5. CONTROLES DURANTE LA PARTIDA
+
+- Fila (1-9), Columna (1-9), Valor (1-9): Coloca un numero en el tablero.
+- Valor 0:                                Borra una casilla editable.
+- Fila -1:                                Solicita una pista (Backtracking).
+- Fila -2:                                Guarda la partida actual.
+- Fila 0:                                 Vuelve al menu principal.
