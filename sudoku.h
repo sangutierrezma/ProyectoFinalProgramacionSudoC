@@ -74,4 +74,54 @@ bool tableroCompleto(int juego[N][N]) {
     return true;
 }
 
+bool resolverSudoku(int tablero[N][N]) {
+    int fila = -1, col = -1;
+    bool hayVacia = false;
+
+    for (int i = 0; i < N && !hayVacia; i++) {
+        for (int j = 0; j < N && !hayVacia; j++) {
+            if (tablero[i][j] == 0) {
+                fila = i;
+                col = j;
+                hayVacia = true;
+            }
+        }
+    }
+    
+    if (!hayVacia) {
+        return true;
+    }
+    
+    for (int num = 1; num <= 9; num++) {
+        if (esMovimientoValido(tablero, fila, col, num)) {
+            tablero[fila][col] = num;
+            if (resolverSudoku(tablero)) {
+                return true;
+            }
+            tablero[fila][col] = 0;
+        }
+    }
+    return false;
+}
+
+void darPista(int tableroJuego[N][N], int idiomaActual) {
+    int copia[N][N];
+    inicializarTablero(tableroJuego, copia);
+    
+    if (resolverSudoku(copia)) {
+        for (int i = 0; i < N; i++) {
+            for (int j = 0; j < N; j++) {
+                if (tableroJuego[i][j] == 0) {
+                    cout << "\n" << TEXTOS[idiomaActual][29] << copia[i][j]
+                         << TEXTOS[idiomaActual][30] << (i + 1)
+                         << TEXTOS[idiomaActual][31] << (j + 1) << "." << endl;
+                    return;
+                }
+            }
+        }
+    } else {
+        cout << "\n" << TEXTOS[idiomaActual][32] << endl;
+    }
+}
+    
 #endif

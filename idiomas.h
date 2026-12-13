@@ -7,7 +7,7 @@ using namespace std;
 const int ESPANOL = 0;
 const int INGLES = 1;
 
-const string TEXTOS[2][22] = {
+const string TEXTOS[2][36] = {
     {
         "¡BIENVENIDO A SUDOC++!",
         "1. Nueva Partida",
@@ -20,7 +20,7 @@ const string TEXTOS[2][22] = {
         "Cargando partida...",
         "Gracias por jugar. Saliendo...",
         "\n--- CONTROLES DE PARTIDA ---",
-        "Ingrese Fila (1-9) o 0 para salir al menu: ",
+        "Ingrese Fila (1-9), -1 para Pista, -2 Guardar o 0 para salir: ",
         "Ingrese Columna (1-9): ",
         "Ingrese Valor (1-9, o 0 para borrar): ",
         "ERROR: Coordenadas o valor fuera de rango (1-9).",
@@ -30,7 +30,21 @@ const string TEXTOS[2][22] = {
         "Casilla borrada.",
         "\n¡FELICIDADES! Has completado el Sudoku correctamente.",
         "Volviendo al menu principal...",
-        "Presione Enter para continuar..."
+        "Presione Enter para continuar...",
+        "\n SELECCIONE DIFICULTAD ",
+        "1. Facil",
+        "2. Medio",
+        "3. Dificil",
+        "4. Volver al menu",
+        "ERROR: No se pudo cargar un tablero desde 'tableros.csv'.",
+        "Tablero cargado exitosamente.",
+        "PISTA: Prueba colocar el numero ",
+        " en la Fila ",
+        ", Columna ",
+        "AVISO: El tablero actual no tiene solucion. Revisa tus jugadas anteriores.",
+        "Partida guardada exitosamente en 'partida_guardada.txt'.",
+        "ERROR: No se pudo guardar la partida.",
+        "ERROR: No hay ninguna partida guardada disponible."
     },
     {
         "WELCOME TO SUDOC++!",
@@ -44,7 +58,7 @@ const string TEXTOS[2][22] = {
         "Loading saved game...",
         "Thanks for playing. Exiting...",
         "\n--- GAME CONTROLS ---",
-        "Enter Row (1-9) or 0 to exit to menu: ",
+        "Enter Row (1-9), -1 for Hint, -2 Save or 0 to exit: ",
         "Enter Column (1-9): ",
         "Enter Value (1-9, or 0 to clear): ",
         "ERROR: Coordinates or value out of range (1-9).",
@@ -54,7 +68,21 @@ const string TEXTOS[2][22] = {
         "Cell cleared.",
         "\nCONGRATULATIONS! You have solved the Sudoku!",
         "Returning to main menu...",
-        "Press Enter to continue..."
+        "Press Enter to continue...",
+        "\n SELECT DIFFICULTY ",
+        "1. Easy",
+        "2. Medium",
+        "3. Hard",
+        "4. Back to menu",
+        "ERROR: Could not load a board from 'tableros.csv'.",
+		"Board loaded successfully.",
+        "HINT: Try placing the number ",
+        " at Row ",
+        ", Column ",
+        "WARNING: The current board has no solution. Check your previous moves.",
+        "Game saved successfully to 'partida_guardada.txt'.",
+        "ERROR: Could not save the game.",
+        "ERROR: No saved game found."
     }
 };
 

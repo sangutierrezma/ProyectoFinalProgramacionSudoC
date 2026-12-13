@@ -1,8 +1,10 @@
 #include <iostream>
 #include <limits>
 #include <cstdlib>
+#include <ctime>
 #include "idiomas.h"
 #include "sudoku.h"
+#include "archivos.h"
 
 using namespace std;
 
@@ -12,23 +14,15 @@ void pausarConsola(int idiomaActual);
 void mostrarMenu(int idiomaActual);
 int leerEnteroSeguro(int idiomaActual, string mensajePrompt);
 void cambiarIdioma(int &idiomaActual);
-void jugarPartida(int tableroBase[N][N], int idiomaActual);
+void jugarPartida(int tableroBase[N][N], int tableroJuego[N][N], int idiomaActual);
 
 int main() {
     int idiomaActual = ESPANOL;
     int opcion = 0;
-
-	int tableroPrueba[N][N] = {
-        {5, 3, 0, 0, 7, 0, 0, 0, 0},
-        {6, 0, 0, 1, 9, 5, 0, 0, 0},
-        {0, 9, 8, 0, 0, 0, 0, 6, 0},
-        {8, 0, 0, 0, 6, 0, 0, 0, 3},
-        {4, 0, 0, 8, 0, 3, 0, 0, 1},
-        {7, 0, 0, 0, 2, 0, 0, 0, 6},
-        {0, 6, 0, 0, 0, 0, 2, 8, 0},
-        {0, 0, 0, 4, 1, 9, 0, 0, 5},
-        {0, 0, 0, 0, 8, 0, 0, 7, 9}
-    };
+    
+    srand(time(0));
+    int tableroBase[N][N];
+    int tableroJuego[N][N];
     
     do {
         limpiarConsola();
@@ -36,13 +30,39 @@ int main() {
         opcion = leerEnteroSeguro(idiomaActual, TEXTOS[idiomaActual][5]);
 
         switch (opcion) {
-            case 1:
-                jugarPartida(tableroPrueba, idiomaActual);
-    			break;
+            case 1:{
+			limpiarConsola();
+    		cout << TEXTOS[idiomaActual][22] << "\n\n";
+    		cout << TEXTOS[idiomaActual][23] << "\n";
+    		cout << TEXTOS[idiomaActual][24] << "\n";
+    		cout << TEXTOS[idiomaActual][25] << "\n";
+    		cout << TEXTOS[idiomaActual][26] << "\n\n";
+
+    		int difOpcion = leerEnteroSeguro(idiomaActual, TEXTOS[idiomaActual][5]);
+    		string dificultad = "";
+
+    		if (difOpcion == 1) dificultad = "FACIL";
+    		else if (difOpcion == 2) dificultad = "MEDIO";
+    		else if (difOpcion == 3) dificultad = "DIFICIL";
+    		else break;
+    		
+    		if (cargarTableroCSV("tableros.csv", dificultad, tableroBase)) {
+        	inicializarTablero(tableroBase, tableroJuego); // Copia base -> juego
+			jugarPartida(tableroBase, tableroJuego, idiomaActual);
+    		} else {
+        	cout << "\n" << TEXTOS[idiomaActual][27] << endl;
+        	pausarConsola(idiomaActual);
+    		}
+    		break;
+    	}
             case 2:
-                cout << "\n" << TEXTOS[idiomaActual][8] << endl;
-                system("pause");
-                break;
+				if (cargarPartidaGuardada("partida_guardada.txt", tableroBase, tableroJuego)) {
+        		jugarPartida(tableroBase, tableroJuego, idiomaActual);
+    			} else {
+        		cout << "\n" << TEXTOS[idiomaActual][35] << endl;
+        		pausarConsola(idiomaActual);
+    }
+    		break;
             case 3:
                 cambiarIdioma(idiomaActual);
                 break;
@@ -100,10 +120,7 @@ void cambiarIdioma(int &idiomaActual) {
     }
 }
     
-    void jugarPartida(int tableroBase[N][N], int idiomaActual) {
-    int tableroJuego[N][N];
-    inicializarTablero(tableroBase, tableroJuego);
-
+    void jugarPartida(int tableroBase[N][N], int tableroJuego[N][N], int idiomaActual) {
     while (true) {
         limpiarConsola();
         mostrarTablero(tableroJuego);
@@ -122,7 +139,23 @@ void cambiarIdioma(int &idiomaActual) {
             pausarConsola(idiomaActual);
             break;
         }
+       
+	    if (fila == -1) {
+            darPista(tableroJuego, idiomaActual);
+            pausarConsola(idiomaActual);
+            continue;
+        } 
         
+        if (fila == -2) {
+         if (guardarPartida("partida_guardada.txt", tableroBase, tableroJuego)) {
+             cout << "\n" << TEXTOS[idiomaActual][33] << endl;
+         	} else {
+             cout << "\n" << TEXTOS[idiomaActual][34] << endl;
+         	}
+         	pausarConsola(idiomaActual);
+         	continue;
+     }
+     
         int col = leerEnteroSeguro(idiomaActual, TEXTOS[idiomaActual][12]);
         int valor = leerEnteroSeguro(idiomaActual, TEXTOS[idiomaActual][13]);
         
