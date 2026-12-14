@@ -1,3 +1,7 @@
+ /* Archivo: archivos.h
+ * Descripción: Gestiona la lectura del archivo CSV de tableros (Parser) y la
+ * persistencia de partidas en curso (guardado y carga en archivo de texto plano).*/
+
 #ifndef ARCHIVOS_H
 #define ARCHIVOS_H
 
@@ -11,6 +15,8 @@
 
 using namespace std;
 
+// Elimina espacios, tabulaciones y saltos de línea residuales (\r, \n)
+// para evitar fallos de lectura entre distintos sistemas operativos.
 string limpiarCadena(string texto) {
     string resultado = "";
     for (size_t i = 0; i < texto.length(); i++) {
@@ -22,6 +28,7 @@ string limpiarCadena(string texto) {
     return resultado;
 }
 
+// Valida estrictamente que la cadena leída tenga exactamente 81 caracteres numéricos ('0'-'9').
 bool esCadenaTableroValida(string datos) {
     if (datos.length() != 81) return false;
     for (int i = 0; i < 81; i++) {
@@ -32,6 +39,9 @@ bool esCadenaTableroValida(string datos) {
     return true;
 }
 
+// Parser CSV: Abre 'tableros.csv', separa dificultad y datos con coma (','),
+// almacena en un vector dinámico solo los tableros válidos de la dificultad elegida,
+// selecciona uno al azar y convierte cada char a int mediante resta ASCII (c - '0').
 bool cargarTableroCSV(string nombreArchivo, string dificultadBuscada, int tableroBase[N][N]) {
     ifstream archivo(nombreArchivo.c_str());
     if (!archivo.is_open()) {
@@ -76,6 +86,8 @@ bool cargarTableroCSV(string nombreArchivo, string dificultadBuscada, int tabler
     return true;
 }
 
+// Persistencia (Escritura): Guarda tableroBase (línea 1) y tableroJuego (línea 2).
+// Se guardan ambas matrices para preservar el bloqueo de pistas originales al reanudar.
 bool guardarPartida(string nombreArchivo, int tableroBase[N][N], int tableroJuego[N][N]) {
     ofstream archivo(nombreArchivo.c_str());
     if (!archivo.is_open()) {
@@ -98,7 +110,8 @@ bool guardarPartida(string nombreArchivo, int tableroBase[N][N], int tableroJueg
     archivo.close();
     return true;
 }
-
+// Persistencia (Lectura): Recupera ambas matrices desde 'partida_guardada.txt',
+// validando previamente que el archivo exista y que ambas líneas sean íntegras.
 bool cargarPartidaGuardada(string nombreArchivo, int tableroBase[N][N], int tableroJuego[N][N]) {
     ifstream archivo(nombreArchivo.c_str());
     if (!archivo.is_open()) {

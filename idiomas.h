@@ -1,13 +1,22 @@
+ /* Archivo: idiomas.h
+ * Descripción: Centraliza el sistema bilingüe (Español/Inglés) del proyecto SudoC++.
+ * Decisiones de diseño: Se usa una matriz constante para evitar texto quemado en el código
+ * y permitir el cambio de idioma en tiempo real cambiando únicamente un índice entero.*/
+ 
+// Guardas de inclusión: evitan errores de redefinición si este archivo se incluye varias veces
 #ifndef IDIOMAS_H
 #define IDIOMAS_H
 
 #include <string>
 using namespace std;
 
+// Constantes simbólicas que representan las filas de la matriz TEXTOS
 const int ESPANOL = 0;
 const int INGLES = 1;
 
+// Diccionario bilingüe: 2 filas (idiomas) x 36 columnas (mensajes del sistema)
 const string TEXTOS[2][36] = {
+	// Fila 0: Textos en Español (índices 0 al 35)
     {
         "¡BIENVENIDO A SUDOC++!",
         "1. Nueva Partida",
@@ -46,6 +55,7 @@ const string TEXTOS[2][36] = {
         "ERROR: No se pudo guardar la partida.",
         "ERROR: No hay ninguna partida guardada disponible."
     },
+    // Fila 1: Textos en Inglés (índices 0 al 35)
     {
         "WELCOME TO SUDOC++!",
         "1. New Game",
